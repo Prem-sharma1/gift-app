@@ -1,0 +1,94 @@
+{% schema %}
+{
+  "name": "Free Gift Selector",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Choose Your Free Gift"
+    }
+  ]
+}
+{% endschema %}
+
+{% if shop.metafields.gift_app.enabled %}
+<div class="free-gift-selector" data-gift-selector>
+  <h3>{{ block.settings.heading }}</h3>
+  <div class="gift-products" data-gift-products>
+    <p>Loading gifts...</p>
+  </div>
+</div>
+
+<style>
+  .free-gift-selector {
+    padding: 20px;
+    margin: 20px 0;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    background: #f9f9f9;
+  }
+
+  .free-gift-selector h3 {
+    margin: 0 0 15px 0;
+    font-size: 1.5em;
+    color: #333;
+  }
+
+  .gift-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+  }
+
+  .gift-product {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 15px;
+    background: white;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .gift-product:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  .gift-product img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+
+  .gift-product h4 {
+    font-size: 1em;
+    margin: 0 0 10px 0;
+    color: #333;
+  }
+
+  .gift-product button {
+    background: #5c6ac4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    width: 100%;
+  }
+
+  .gift-product button:hover {
+    background: #4a5bb8;
+  }
+
+  .gift-product button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+</style>
+
+<script src="{{ 'gift-selector.js' | asset_url }}" defer></script>
+{% endif %}

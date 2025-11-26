@@ -1,0 +1,9 @@
+name = "gift-selector"
+
+uid = "33defe83-9b78-d111-f3df-6d7f17f547eb09bdd852"
+
+type = "theme"
+
+[build]
+automatically_update_urls_on_dev = true
+dev_store_url = "gift-app-2.myshopify.com"
